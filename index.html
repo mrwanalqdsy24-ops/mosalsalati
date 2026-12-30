@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -9,171 +10,133 @@
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#10101c;
+ background:#100d1c;
  color:white;
 }
 header{
- background:#1b1930;
- padding:22px 15px;
+ background:linear-gradient(135deg,#572a86,#21143c);
+ padding:28px 15px;
  text-align:center;
- border-bottom:2px solid #9b6cff;
 }
-header h1{margin:0;color:#d4b5ff;font-size:30px}
-header p{color:#c5bdd7;margin-bottom:0}
-main{max-width:950px;margin:auto;padding:18px}
-.search{
- width:100%;padding:14px;border:0;border-radius:12px;
- font-size:16px;margin-bottom:15px;
+header h1{margin:0;font-size:32px}
+header p{color:#e4d8f4}
+main{padding:18px;max-width:950px;margin:auto}
+input{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid #75519a;background:#211a30;
+ color:white;font-size:16px;margin-bottom:15px;
 }
-.countries{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:10px;margin-bottom:18px;
+.filters{
+ display:flex;gap:8px;flex-wrap:wrap;
+ margin-bottom:20px;
 }
-.country{
- background:#27243e;color:white;border:1px solid #51466d;
- border-radius:12px;padding:15px;font-size:17px;
+button{
+ border:0;border-radius:20px;padding:10px 16px;
+ background:#39234f;color:white;font-size:14px;
  cursor:pointer;
 }
-.country.active{background:#7946b5;border-color:#c9a2ff}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.filters button{
- background:#29263e;color:white;border:1px solid #51466d;
- padding:10px 13px;border-radius:20px;cursor:pointer;
+button.active{background:#a65ce0}
+h2{color:#d9b5ff}
+.info{
+ background:#211a30;border:1px solid #49305f;
+ padding:18px;border-radius:14px;line-height:1.9;
 }
-.filters button.active{background:#7946b5}
-h2{color:#d4b5ff}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+#shows{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px;margin-top:15px;
 }
 .card{
- background:#201e32;border:1px solid #39334e;
- border-radius:14px;padding:14px;
+ background:#211a30;border:1px solid #49305f;
+ padding:15px;border-radius:13px;text-align:center;
 }
-.poster{
- height:105px;border-radius:10px;
- background:linear-gradient(135deg,#49336d,#24213c);
- display:flex;align-items:center;justify-content:center;
- font-size:38px;margin-bottom:10px;
-}
-.card h3{margin:5px 0 10px;font-size:17px}
-.info{font-size:13px;color:#c8c1d8;line-height:1.8}
-.status{color:#bfa1ff;font-size:13px}
-.card button{
- width:100%;padding:10px;margin-top:10px;
- border:0;border-radius:9px;background:#8252bd;
- color:white;font-size:14px;cursor:pointer;
-}
-.empty{text-align:center;color:#bcb4ce;padding:30px}
-footer{text-align:center;padding:25px;color:#aaa;font-size:13px}
-@media(min-width:650px){
- .grid{grid-template-columns:repeat(3,1fr)}
- .countries{grid-template-columns:repeat(4,1fr)}
-}
+.poster{font-size:42px}
+.card h3{font-size:16px}
+.card p{font-size:13px;color:#d4c5e4}
+footer{text-align:center;padding:25px;color:#a99ab8}
 </style>
 </head>
 <body>
 
 <header>
- <h1>🎬 مسلسلاتي</h1>
- <p>عالم المسلسلات الهندية والصينية والتركية والكورية</p>
+<h1>🎬 مسلسلاتي</h1>
+<p>عالمك لمشاهدة المسلسلات مجاناً</p>
 </header>
 
 <main>
- <input class="search" id="search" placeholder="🔍 ابحثي عن اسم المسلسل...">
+<input id="search" type="search"
+placeholder="🔍 ابحثي عن اسم المسلسل..."
+oninput="render()">
 
- <h2>اختاري بلد المسلسل</h2>
- <div class="countries">
-  <button class="country active" data-country="الكل">🌍 الكل</button>
-  <button class="country" data-country="تركي">🇹🇷 تركي</button>
-  <button class="country" data-country="كوري">🇰🇷 كوري</button>
-  <button class="country" data-country="هندي">🇮🇳 هندي</button>
-  <button class="country" data-country="صيني">🇨🇳 صيني</button>
- </div>
+<h2>اختاري بلد المسلسل</h2>
+<div class="filters" id="countries">
+<button class="active" onclick="country('الكل',this)">الكل</button>
+<button onclick="country('تركي',this)">تركي 🇹🇷</button>
+<button onclick="country('كوري',this)">كوري 🇰🇷</button>
+<button onclick="country('هندي',this)">هندي 🇮🇳</button>
+<button onclick="country('صيني',this)">صيني 🇨🇳</button>
+</div>
 
- <h2>نوع العرض</h2>
- <div class="filters">
-  <button class="active" data-type="الكل">الكل</button>
-  <button data-type="مترجم">مترجم</button>
-  <button data-type="مدبلج">مدبلج</button>
-  <button data-type="مكتمل">مكتمل</button>
-  <button data-type="شبه مكتمل">شبه مكتمل</button>
- </div>
+<h2>نوع العرض</h2>
+<div class="filters" id="types">
+<button class="active" onclick="typeFilter('الكل',this)">الكل</button>
+<button onclick="typeFilter('مترجم',this)">مترجم</button>
+<button onclick="typeFilter('مدبلج',this)">مدبلج</button>
+</div>
 
- <h2>المسلسلات</h2>
- <div class="grid" id="list"></div>
+<h2>مكتبة المسلسلات</h2>
+<div id="shows"></div>
+
+<div class="info">
+<strong>💜 أهلاً بكِ في مسلسلاتي!</strong><br>
+نعمل على بناء مكتبة كبيرة من المسلسلات التركية والكورية والهندية والصينية.
+<br>
+لن نضيف أي مسلسل إلى المكتبة إلا بعد التحقق من وجود مشاهدة مجانية قانونية له.
+<br>
+سنوضح عدد الحلقات وحالة اكتمال كل مسلسل.
+</div>
 </main>
 
-<footer>
- مسلسلاتي © 2026 — المشاهدة المجانية فقط بعد التحقق من المصدر.
-</footer>
+<footer>مسلسلاتي © 2026</footer>
 
 <script>
-const shows = [
- {name:"الطائر الرفراف",country:"تركي",type:"مترجم",status:"غير متحقق"},
- {name:"العشق الممنوع",country:"تركي",type:"مدبلج",status:"غير متحقق"},
- {name:"هبوط اضطراري للحب",country:"كوري",type:"مترجم",status:"غير متحقق"},
- {name:"ملكة الدموع",country:"كوري",type:"مترجم",status:"غير متحقق"},
- {name:"من النظرة الثانية",country:"هندي",type:"مدبلج",status:"غير متحقق"},
- {name:"قبول",country:"هندي",type:"مدبلج",status:"غير متحقق"},
- {name:"حب مثل المجرة",country:"صيني",type:"مترجم",status:"غير متحقق"},
- {name:"الحب الأبدي",country:"صيني",type:"مترجم",status:"غير متحقق"}
-];
+const shows = [];
+let selectedCountry = 'الكل';
+let selectedType = 'الكل';
 
-let country="الكل";
-let type="الكل";
-
-function render(){
- const query=document.getElementById("search").value.trim().toLowerCase();
- const filtered=shows.filter(s=>
-  (country==="الكل"||s.country===country)&&
-  (type==="الكل"||s.type===type||
-   (type==="مكتمل"&&s.status==="مكتمل")||
-   (type==="شبه مكتمل"&&s.status==="شبه مكتمل"))&&
-  s.name.toLowerCase().includes(query)
- );
-
- const list=document.getElementById("list");
- if(!filtered.length){
-  list.innerHTML='<div class="empty">لا توجد نتائج.</div>';
-  return;
- }
-
- list.innerHTML=filtered.map(s=>`
-  <div class="card">
-   <div class="poster">🎞️</div>
-   <h3>${s.name}</h3>
-   <div class="info">
-    البلد: ${s.country}<br>
-    العرض: ${s.type}<br>
-    الحلقات: ${s.status}
-   </div>
-   <div class="status">المشاهدة المجانية: قيد التحقق</div>
-   <button onclick="alert('سيتم إضافة رابط مشاهدة مجاني وموثوق بعد التحقق من توفره في اليمن.')">
-    تفاصيل المسلسل
-   </button>
-  </div>
- `).join("");
+function country(value,button){
+ selectedCountry=value;
+ document.querySelectorAll('#countries button')
+ .forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ render();
 }
 
-document.querySelectorAll(".country").forEach(btn=>{
- btn.onclick=()=>{
-  country=btn.dataset.country;
-  document.querySelectorAll(".country").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  render();
- };
-});
+function typeFilter(value,button){
+ selectedType=value;
+ document.querySelectorAll('#types button')
+ .forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ render();
+}
 
-document.querySelectorAll(".filters button").forEach(btn=>{
- btn.onclick=()=>{
-  type=btn.dataset.type;
-  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  render();
- };
-});
-
-document.getElementById("search").addEventListener("input",render);
+function render(){
+ const search=document.getElementById('search').value.trim();
+ const results=shows.filter(s=>
+ (selectedCountry==='الكل'||s.country===selectedCountry)&&
+ (selectedType==='الكل'||s.type===selectedType)&&
+ s.name.includes(search)
+ );
+ const area=document.getElementById('shows');
+ area.innerHTML=results.length
+ ?results.map(s=>`
+ <div class="card">
+ <div class="poster">${s.poster}</div>
+ <h3>${s.name}</h3>
+ <p>${s.country} - ${s.type}</p>
+ <p>${s.episodes}</p>
+ </div>`).join('')
+ :'<div class="info">سيتم عرض المسلسلات هنا بعد إضافة العناوين التي تم التحقق من توفر مشاهدتها مجاناً.</div>';
+}
 render();
 </script>
 </body>
