@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسلسلاتي</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#10101c;
+ color:white;
+}
+header{
+ background:#1b1930;
+ padding:22px 15px;
+ text-align:center;
+ border-bottom:2px solid #9b6cff;
+}
+header h1{margin:0;color:#d4b5ff;font-size:30px}
+header p{color:#c5bdd7;margin-bottom:0}
+main{max-width:950px;margin:auto;padding:18px}
+.search{
+ width:100%;padding:14px;border:0;border-radius:12px;
+ font-size:16px;margin-bottom:15px;
+}
+.countries{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:10px;margin-bottom:18px;
+}
+.country{
+ background:#27243e;color:white;border:1px solid #51466d;
+ border-radius:12px;padding:15px;font-size:17px;
+ cursor:pointer;
+}
+.country.active{background:#7946b5;border-color:#c9a2ff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{
+ background:#29263e;color:white;border:1px solid #51466d;
+ padding:10px 13px;border-radius:20px;cursor:pointer;
+}
+.filters button.active{background:#7946b5}
+h2{color:#d4b5ff}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.card{
+ background:#201e32;border:1px solid #39334e;
+ border-radius:14px;padding:14px;
+}
+.poster{
+ height:105px;border-radius:10px;
+ background:linear-gradient(135deg,#49336d,#24213c);
+ display:flex;align-items:center;justify-content:center;
+ font-size:38px;margin-bottom:10px;
+}
+.card h3{margin:5px 0 10px;font-size:17px}
+.info{font-size:13px;color:#c8c1d8;line-height:1.8}
+.status{color:#bfa1ff;font-size:13px}
+.card button{
+ width:100%;padding:10px;margin-top:10px;
+ border:0;border-radius:9px;background:#8252bd;
+ color:white;font-size:14px;cursor:pointer;
+}
+.empty{text-align:center;color:#bcb4ce;padding:30px}
+footer{text-align:center;padding:25px;color:#aaa;font-size:13px}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .countries{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>🎬 مسلسلاتي</h1>
+ <p>عالم المسلسلات الهندية والصينية والتركية والكورية</p>
+</header>
+
+<main>
+ <input class="search" id="search" placeholder="🔍 ابحثي عن اسم المسلسل...">
+
+ <h2>اختاري بلد المسلسل</h2>
+ <div class="countries">
+  <button class="country active" data-country="الكل">🌍 الكل</button>
+  <button class="country" data-country="تركي">🇹🇷 تركي</button>
+  <button class="country" data-country="كوري">🇰🇷 كوري</button>
+  <button class="country" data-country="هندي">🇮🇳 هندي</button>
+  <button class="country" data-country="صيني">🇨🇳 صيني</button>
+ </div>
+
+ <h2>نوع العرض</h2>
+ <div class="filters">
+  <button class="active" data-type="الكل">الكل</button>
+  <button data-type="مترجم">مترجم</button>
+  <button data-type="مدبلج">مدبلج</button>
+  <button data-type="مكتمل">مكتمل</button>
+  <button data-type="شبه مكتمل">شبه مكتمل</button>
+ </div>
+
+ <h2>المسلسلات</h2>
+ <div class="grid" id="list"></div>
+</main>
+
+<footer>
+ مسلسلاتي © 2026 — المشاهدة المجانية فقط بعد التحقق من المصدر.
+</footer>
+
+<script>
+const shows = [
+ {name:"الطائر الرفراف",country:"تركي",type:"مترجم",status:"غير متحقق"},
+ {name:"العشق الممنوع",country:"تركي",type:"مدبلج",status:"غير متحقق"},
+ {name:"هبوط اضطراري للحب",country:"كوري",type:"مترجم",status:"غير متحقق"},
+ {name:"ملكة الدموع",country:"كوري",type:"مترجم",status:"غير متحقق"},
+ {name:"من النظرة الثانية",country:"هندي",type:"مدبلج",status:"غير متحقق"},
+ {name:"قبول",country:"هندي",type:"مدبلج",status:"غير متحقق"},
+ {name:"حب مثل المجرة",country:"صيني",type:"مترجم",status:"غير متحقق"},
+ {name:"الحب الأبدي",country:"صيني",type:"مترجم",status:"غير متحقق"}
+];
+
+let country="الكل";
+let type="الكل";
+
+function render(){
+ const query=document.getElementById("search").value.trim().toLowerCase();
+ const filtered=shows.filter(s=>
+  (country==="الكل"||s.country===country)&&
+  (type==="الكل"||s.type===type||
+   (type==="مكتمل"&&s.status==="مكتمل")||
+   (type==="شبه مكتمل"&&s.status==="شبه مكتمل"))&&
+  s.name.toLowerCase().includes(query)
+ );
+
+ const list=document.getElementById("list");
+ if(!filtered.length){
+  list.innerHTML='<div class="empty">لا توجد نتائج.</div>';
+  return;
+ }
+
+ list.innerHTML=filtered.map(s=>`
+  <div class="card">
+   <div class="poster">🎞️</div>
+   <h3>${s.name}</h3>
+   <div class="info">
+    البلد: ${s.country}<br>
+    العرض: ${s.type}<br>
+    الحلقات: ${s.status}
+   </div>
+   <div class="status">المشاهدة المجانية: قيد التحقق</div>
+   <button onclick="alert('سيتم إضافة رابط مشاهدة مجاني وموثوق بعد التحقق من توفره في اليمن.')">
+    تفاصيل المسلسل
+   </button>
+  </div>
+ `).join("");
+}
+
+document.querySelectorAll(".country").forEach(btn=>{
+ btn.onclick=()=>{
+  country=btn.dataset.country;
+  document.querySelectorAll(".country").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+ };
+});
+
+document.querySelectorAll(".filters button").forEach(btn=>{
+ btn.onclick=()=>{
+  type=btn.dataset.type;
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+ };
+});
+
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
